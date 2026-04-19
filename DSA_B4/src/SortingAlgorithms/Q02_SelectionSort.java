@@ -13,7 +13,7 @@ public class Q02_SelectionSort {
             arr[i] = sc.nextInt();
         }
         arr = selectionSort(arr, n);
-        System.out.println("After Sorting We Get :");
+        System.out.print("After Sorting We Get :");
         for (int i =0;i<n;i++){
             System.out.print(arr[i]+" ");
         }

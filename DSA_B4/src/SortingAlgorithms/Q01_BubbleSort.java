@@ -28,7 +28,7 @@ public class Q01_BubbleSort {
             arr[i] = sc.nextInt();
         }
         arr = bubbleSort(arr, n);
-        System.out.println("After Sorting We Get :");
+        System.out.print("After Sorting We Get :");
         for (int i =0;i<n;i++){
             System.out.print(arr[i]+" ");
         }
