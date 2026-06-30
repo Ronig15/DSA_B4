@@ -1,0 +1,72 @@
+/*
+------------------------------------------------------------------------------------------------------------------------
+    https://leetcode.com/problems/remove-duplicates-from-sorted-array/description/
+------------------------------------------------------------------------------------------------------------------------
+Problem Statement :-
+        Given an integer array nums sorted in non-decreasing order, remove the duplicates in-place such that
+        each unique element appears only once. The relative order of the elements should be kept the same.
+
+        Consider the number of unique elements in nums to be k. After removing duplicates, return the number of
+        unique elements k. The first k elements of nums should contain the unique numbers in sorted order.
+        The remaining elements beyond index k - 1 can be ignored.
+Example :-
+        Input: nums = [1,1,2]
+        Output: 2, nums = [1,2,_]
+        Explanation: Your function should return k = 2, with the first two elements of nums being 1 and 2
+        respectively. It does not matter what you leave beyond the returned k (hence they are underscores).
+------------------------------------------------------------------------------------------------------------------------
+1st - Approach NOTE:-
+            I used an ArrayList to store only unique elements from the given array.
+            For each element in the input array, I check whether it already exists in the list.If it is not present,
+            I add it to the list. Since ArrayList does not enforce uniqueness by itself, I manually ensure that only
+            distinct elements are inserted. Finally, I copy the unique elements back into the original array and return
+            the size of the list, which represents the number of unique elements. This approach works as a brute-force
+            solution for removing duplicates.
+
+            However, it does NOT fully satisfy the optimal constraints of the problem because:
+                - It uses extra space (ArrayList), so it is not in-place
+                - It performs a nested search, making it inefficient for large inputs
+                - It does not utilize the fact that the input array is sorted
+
+            Therefore, this is a valid brute-force conceptual approach,
+            but NOT the optimal solution for LeetCode 26.
+
+        Time Complexity: O(n^2)
+        Space Complexity: O(n)
+------------------------------------------------------------------------------------------------------------------------
+2nd - Approach NOTE:-
+            I used a Hashset to store each element from the array as a key.
+            Since keys in a Hashset are unique, duplicates are automatically removed.
+            Finally, I return the size of the HashSet, which represents the number of unique elements.
+
+                This approach uses a HashSet to count unique elements.
+                However, it does NOT satisfy the problem requirement of:
+                    - in-place modification of the array
+                    - maintaining elements within the same array structure
+                Instead, it only computes the number of unique elements.
+                Therefore, this is a valid brute-force conceptual approach,
+                but NOT an optimal or accepted solution for LeetCode 26.
+
+        Time Complexity: O(n)
+        Space Complexity: O(n)
+------------------------------------------------------------------------------------------------------------------------
+3rd - Approach (Two Pointer) NOTE:-
+            Since the array is already sorted, all duplicate elements are placed next to each other.
+            I use the two-pointer technique to remove duplicates in-place without using any extra space.
+                - The first pointer (i) keeps track of the index of the last unique element.
+                - The second pointer (j) traverses the array from left to right.
+            For every element:
+                - If nums[j] is different from nums[i], it means we have found a new unique element.
+                - I increment i and copy nums[j] to nums[i].
+            After the traversal, the first (i + 1) elements of the array contain all the unique
+            elements in their original sorted order.
+            Finally, I return (i + 1), which represents the number of unique elements.
+            This approach satisfies all the problem requirements:
+                - Modifies the array in-place
+                - Preserves the relative order of elements
+                - Uses constant extra space
+
+        Time Complexity: O(n)
+        Space Complexity: O(1)
+------------------------------------------------------------------------------------------------------------------------
+*/

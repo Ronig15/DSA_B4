@@ -1,0 +1,39 @@
+/*
+------------------------------------------------------------------------------------------------------------------------
+    https://www.geeksforgeeks.org/problems/max-consecutive-one/1
+------------------------------------------------------------------------------------------------------------------------
+Problem Statement:-
+        Given an array arr[] consisting of only 0’s and 1’s, return count of the maximum number of
+        consecutive 1’s or 0’s present in the array.
+        Examples:
+            Input: arr[] = [0, 1, 0, 1, 1, 1, 1]
+            Output: 4
+            Explanation: The maximum number of consecutive 1’s in the array is 4 from index 3-6.
+------------------------------------------------------------------------------------------------------------------------
+1st - Approach NOTE:-
+        We need to find the maximum number of consecutive 0s or 1s in a binary array.
+        To solve this efficiently, we maintain two running counters:
+            count1 - tracks current consecutive 1s
+            count0 - tracks current consecutive 0s
+        We also maintain:
+            max1 - stores maximum consecutive 1s found so far
+            max0 - stores maximum consecutive 0s found so far
+        We traverse the array once:
+            If the current element is 1, we increment count1 and reset count0.
+            If the current element is 0, we increment count0 and reset count1.
+            At each step, we update max1 and max0 accordingly.
+        Finally, we return max(max1, max0) which gives the longest consecutive run of either 0s or 1s.
+------------------------------------------------------------------------------------------------------------------------
+2nd - Approach NOTE:-
+        The goal is to find the maximum number of consecutive identical bits (0s or 1s) in the array.
+        Instead of maintaining separate counters for 0s and 1s, I use a single counter to track the length of
+        the current consecutive sequence.I initialize:
+            count = 1 to track the current streak length
+            maxCount = 1 to store the maximum streak found so far
+        Then I traverse the array from index 1 to n-1:
+            If the current element is equal to the previous element, I increment count.
+            Otherwise, I reset count back to 1 because a new sequence starts.
+            After each update, I compare and store the maximum value in maxCount.
+        Finally, I return maxCount.
+------------------------------------------------------------------------------------------------------------------------
+*/

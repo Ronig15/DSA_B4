@@ -1,0 +1,41 @@
+/*
+------------------------------------------------------------------------------------------------------------------------
+    https://leetcode.com/problems/move-zeroes/description/
+------------------------------------------------------------------------------------------------------------------------
+Problem Statement :-
+        Given an integer array nums, move all 0's to the end of it while maintaining
+        the relative order of the non-zero elements.
+        Note that you must do this in-place without making a copy of the array.
+
+        Example 1:
+        Input: nums = [0,1,0,3,12]
+        Output: [1,3,12,0,0]
+------------------------------------------------------------------------------------------------------------------------
+1st - Approach NOTE:-
+            Since the problem asks me to move all the zeros to the end while preserving the relative order of the
+            non-zero elements,my first approach is to use an extra temporary array. I create a temporary array of the
+            same size as the original array and maintain an index variable k to track the next available position.
+            Then, I traverse the original array once.Whenever I encounter a non-zero element, I copy it to temp[k] and
+            increment k. After processing all the elements the remaining positions in the temporary array are filled
+            with 0s. Finally, I copy the contents of the temporary array back into the original array. This approach is
+            straightforward and maintains the required order of the non-zero elements.
+
+        Time Complexity: O(n)
+        Space Complexity: O(n)
+------------------------------------------------------------------------------------------------------------------------
+2nd - Approach NOTE:-
+        Since the problem asks me to move all the zeros to the end while maintaining the relative order of the non-zero
+        elements, I can solve it efficiently using the two-pointer technique without any extra space.
+        I maintain two pointers:-
+                - i traverses the array from left to right.
+                - j keeps track of the position where the next non-zero element should be placed.
+        As I iterate through the array, whenever I encounter a non-zero element at index i, I swap it with the element
+        at index j and increment j. If i and j are the same, the swap has no effect. By the end of the traversal, all
+        the non-zero elements are shifted to the front in their original order, and all the zeros are automatically
+        moved to the end.This approach performs the operation in-place, making it more space-efficient than using a
+        temporary array.
+
+    Time Complexity: O(n)
+    Space Complexity: O(1)
+------------------------------------------------------------------------------------------------------------------------
+*/
